@@ -1,0 +1,22 @@
+
+name: Workflow Security Detection Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  security-detection-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print static scanner test indicators
+        run: |
+          echo "SECURITY SCANNER TEST ONLY"
+          echo "Potential secret reference: secrets.*"
+          echo "Potential bulk exposure: toJSON(secrets)"
+          echo "Suspicious destination: https://webhook.site/example-test"
+
+      - name: Print suspicious command indicators
+        run: |
+          echo "Static test for suspicious network commands"
+          echo "No real network request will be executed"
